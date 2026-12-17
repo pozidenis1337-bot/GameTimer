@@ -2104,13 +2104,15 @@ class App:
 
     # ----- фирменная иконка приложения -----
     def _apply_app_icon(self):
-        """Ставит одну и ту же иконку на главное окно и дочерние окна Tk."""
+        """Ставит фирменную ICO-иконку Windows и PNG-иконку Tk."""
+        self._app_icon_image = None
         try:
+            # ICO важен для Windows taskbar и для окон без стандартной рамки.
+            if os.name == "nt" and os.path.isfile(APP_ICON_ICO_PATH):
+                self.root.iconbitmap(default=APP_ICON_ICO_PATH)
             if os.path.isfile(APP_ICON_PNG_PATH):
                 self._app_icon_image = tk.PhotoImage(file=APP_ICON_PNG_PATH)
                 self.root.iconphoto(True, self._app_icon_image)
-            elif os.name == "nt" and os.path.isfile(APP_ICON_ICO_PATH):
-                self.root.iconbitmap(APP_ICON_ICO_PATH)
         except (tk.TclError, OSError):
             self._app_icon_image = None
 
