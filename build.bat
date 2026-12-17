@@ -12,7 +12,7 @@ call .venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 python assets\generate_icon.py
-pyinstaller --noconfirm --clean --windowed --onedir --name GameTimer --icon assets\GameTimer.ico --add-data "assets;assets" --collect-all pystray --collect-all PIL --hidden-import=psutil --hidden-import=keyboard "ИП.py"
+pyinstaller --noconfirm --clean --windowed --onedir --contents-directory "_internal" --name GameTimer --icon assets\GameTimer.ico --add-data "assets;assets" --collect-all pystray --collect-all PIL --hidden-import=psutil --hidden-import=keyboard "ИП.py"
 if errorlevel 1 (echo Ошибка сборки PyInstaller & pause & exit /b 1)
 where ISCC >nul 2>nul
 if errorlevel 1 (echo Не найден Inno Setup 6/7. Установите Inno Setup и повторите. & pause & exit /b 1)
