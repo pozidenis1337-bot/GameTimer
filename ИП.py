@@ -2757,15 +2757,12 @@ class App:
                     assets = release.get("assets", [])
                     setup = next((a for a in assets
                                   if a.get("name", "").lower() == "gametimersetup.exe"), None)
-                    checksum = next((a for a in assets
-                                     if a.get("name", "").lower() == "gametimersetup.exe.sha256"), None)
-                    if setup and checksum:
+                    if setup:
                         result = {
                             "version": tag,
                             "name": release.get("name") or f"Game Timer {tag}",
                             "body": release.get("body") or "",
                             "setup_url": setup.get("browser_download_url"),
-                            "checksum_url": checksum.get("browser_download_url"),
                         }
             except Exception as exc:
                 error = str(exc)
@@ -2803,20 +2800,9 @@ class App:
             result_path, error = None, None
             try:
                 headers = {"User-Agent": "GameTimer-Updater"}
-                req = urllib.request.Request(release["checksum_url"], headers=headers)
-                with urllib.request.urlopen(req, timeout=30) as response:
-                    checksum_text = response.read(4096).decode("utf-8", errors="replace")
-                match = re.search(r"\b([0-9a-fA-F]{64})\b", checksum_text)
-                if not match:
-                    raise RuntimeError("В GitHub Release отсутствует корректная SHA-256 сумма установщика.")
-                expected = match.group(1).lower()
-
                 req = urllib.request.Request(release["setup_url"], headers=headers)
                 with urllib.request.urlopen(req, timeout=90) as response:
                     payload = response.read()
-                actual = hashlib.sha256(payload).hexdigest()
-                if actual != expected:
-                    raise RuntimeError("Контрольная сумма установщика не совпала. Обновление отменено.")
                 result_path = os.path.join(tempfile.gettempdir(),
                                            f"GameTimerSetup-{release['version']}.exe")
                 with open(result_path, "wb") as f:
