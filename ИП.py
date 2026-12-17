@@ -66,7 +66,7 @@ MIN_SESSION_SEC = 30  # сессии короче этого времени сч
 REQUIRE_WINDOW = True  # считать игрой только процесс с видимым окном (Windows)
 
 APP_VERSION = "1.0.0"
-GITHUB_REPOSITORY = "YOUR_GITHUB_USERNAME/GameTimer"  # замените на owner/repository
+GITHUB_REPOSITORY = "pozidenis1337-bot/GameTimer"  # замените на owner/repository
 UPDATE_CHECK_INTERVAL_SEC = 6 * 60 * 60
 GAME_CATALOG_VERSION = 2
 GAME_CATALOG_MIGRATION_ADDITIONS = {
