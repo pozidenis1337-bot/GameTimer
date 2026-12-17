@@ -20,13 +20,11 @@ ArchitecturesInstallIn64BitMode=x64
 PrivilegesRequired=admin
 CloseApplications=force
 RestartApplications=no
-[Tasks]
-Name: "desktopicon"; Description: "Создать ярлык на рабочем столе"; GroupDescription: "Дополнительные ярлыки:"; Flags: checkedonce
 [Files]
 Source: "..\dist\GameTimer\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
 Name: "{group}\Game Timer"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\GameTimer.ico"
-Name: "{autodesktop}\Game Timer"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\GameTimer.ico"; Tasks: desktopicon
+Name: "{userdesktop}\Game Timer"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\GameTimer.ico"
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Запустить Game Timer"; Flags: postinstall nowait skipifsilent
 [UninstallDelete]
