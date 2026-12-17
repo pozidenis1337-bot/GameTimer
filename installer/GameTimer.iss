@@ -23,8 +23,8 @@ RestartApplications=no
 [Files]
 Source: "..\dist\GameTimer\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 [Icons]
-Name: "{group}\Game Timer"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\GameTimer.ico"
-Name: "{userdesktop}\Game Timer"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\assets\GameTimer.ico"
+Name: "{group}\Game Timer"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\_internal\assets\GameTimer.ico"
+Name: "{userdesktop}\Game Timer"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\_internal\assets\GameTimer.ico"
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "Запустить Game Timer"; Flags: postinstall nowait skipifsilent
 [UninstallDelete]
